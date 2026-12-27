@@ -65,10 +65,11 @@ A custom **"Vehicle data"** screen added to iDrive, showing values read live fro
 
 ## Download & install
 
-1. **Download** [`NBT-AndroidAuto-Installer.exe`](NBT-AndroidAuto-Installer.exe) — one file, no Python or anything else needed.
-2. **Unlock SSH once** on your own head unit (see below).
-3. Connect the laptop to the car with an **ENET cable**, ignition on (the NBT usually answers at `169.254.199.99`).
-4. Open the installer, set your **IP, port and password**, click **Test connection**, then **Install / Update**.
+1. **Download** [**NBT-AndroidAuto-Installer.zip**](https://github.com/DennexA/NBT-Carplay-AndroidAuto/releases/latest/download/NBT-AndroidAuto-Installer.zip) from the [**Releases**](https://github.com/DennexA/NBT-Carplay-AndroidAuto/releases/latest) page, then **unzip it** — inside is a single `.exe`, no Python or setup needed. *(It's zipped because browsers block bare `.exe` downloads.)*
+2. Run it. **Windows will warn that it's unsigned** (SmartScreen): click **More info → Run anyway**. That's normal for any unsigned app.
+3. **Unlock SSH once** on your own head unit (see below).
+4. Connect the laptop to the car with an **ENET cable**, ignition on (the NBT usually answers at `169.254.199.99`).
+5. Open the installer, set your **IP, port and password**, click **Test connection**, then **Install / Update**.
    - The install goes into the **free A/B slot**; your previous version stays as a fallback and comes back by itself if the new one fails.
 5. **Reboot the head unit**, then plug in the phone (or hold `BACK`).
 
