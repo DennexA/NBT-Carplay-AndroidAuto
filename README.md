@@ -2,7 +2,7 @@
 
 # NBT CarPlay · Android Auto · Vehicle Data
 
-**Apple CarPlay and Android Auto on the original BMW NBT (iDrive 4) head unit — wired or wireless — plus a custom live "Vehicle data" page.**
+**Apple CarPlay and Android Auto on the original BMW NBT (iDrive 4) head unit — wired or wireless — plus Waze arrows in the original cluster and a live "Vehicle data" app.**
 
 Unofficial · for the classic **NBT (iDrive 4)** · maintained by **Andrei Ene**
 
@@ -19,44 +19,52 @@ Unofficial · for the classic **NBT (iDrive 4)** · maintained by **Andrei Ene**
 
 ## What you get
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
 - **CarPlay & Android Auto**, full screen, wired or wireless
 - Wireless runs on the NBT's **own Wi-Fi** (a small Wi-Fi USB stick gives a stronger signal)
 - Works with the **iDrive controller** and the **steering-wheel buttons**
 - The car's **own speakers and microphone**
-- **Instrument cluster + head-up display**: turn arrows, distance, lanes
-- A custom **"Vehicle data"** iDrive page (temps, fuel, battery, DPF, tyres) — **read-only**
+- **Turn arrow, distance, distance bar and street name in the instrument cluster**, from Waze, Apple Maps or Google Maps
+- **"Vehicle data"**, an iDrive app of its own: seven pages of live values and the fault codes
 - Nothing added to the dashboard; iDrive stays as it was
 
-</td>
-<td width="50%" valign="top">
-<img src="images/carplay-on-nbt.jpg" width="100%" alt="CarPlay running on the NBT screen">
-</td>
-</tr>
-</table>
+## Waze in the original cluster
+
+<div align="center"><img src="images/cluster-waze.jpg" width="85%" alt="Waze's turn arrow, distance bar and 20 m in the original X3 F25 cluster"></div>
+
+This is the small factory display of a 2015 X3 F25, with a **Waze** route running in CarPlay.
+
+**New in v1.1:** some of these clusters refused every arrow (error `41` in `nbt-cluster.log`). They answer like a 6WB and take drawing only on the MOST transmission type that BMW's own navigation uses. The package now finds this out by itself, there is nothing to set.
+
+If BMW's own navigation is guiding, it has priority in the cluster.
+
+## Vehicle data
+
+Open it: **`MENU` → `Vehicle info` → `Vehicle data`**. Tilt the controller or press for the next page. The photos are from my own car, engine idling.
+
+<div align="center"><img src="images/overview.jpg" width="85%" alt="Overview: oil, coolant, gearbox, tank, battery and DPF around an X3"></div>
 
 <table>
 <tr>
-<td width="50%"><img src="images/cluster-night.jpg" width="100%" alt="Turn, distance and lanes in the instrument cluster"></td>
-<td width="50%"><img src="images/hud-night.jpg" width="100%" alt="A roundabout in the head-up display"></td>
+<td width="50%"><img src="images/dpf.jpg" width="100%" alt="DPF page"><br><b>DPF</b>: soot, ash, filter temperature and pressure, distance since the last regeneration. A label shows while a regeneration is running.</td>
+<td width="50%"><img src="images/engine.jpg" width="100%" alt="Engine page"><br><b>Engine</b>: oil, coolant, boost, rail pressure next to the pressure the engine computer asks for.</td>
 </tr>
 <tr>
-<td align="center"><sub>Directions in the instrument cluster</sub></td>
-<td align="center"><sub>Directions in the head-up display</sub></td>
+<td><img src="images/gearbox.jpg" width="100%" alt="Transmission page"><br><b>Transmission</b>: gearbox oil temperature, engine speed, outside temperature.</td>
+<td><img src="images/battery.jpg" width="100%" alt="Battery page"><br><b>Battery</b>: charge, voltage, current.</td>
+</tr>
+<tr>
+<td><img src="images/tyres.jpg" width="100%" alt="Tyre pressures page"><br><b>Tyres</b>: the four pressures. They stay empty until the sensors have sent, after a few minutes of driving.</td>
+<td valign="top"><b>Faults</b>: the codes of all control units, and whether each is present now or only stored.</td>
 </tr>
 </table>
 
-## The Vehicle data page
+**Good to know**
 
-A custom **"Vehicle data"** screen added to iDrive, showing values read live from the car: **oil, coolant and gearbox temperature, fuel level and range, battery, DPF soot and distance since the last regeneration, and tyre pressures**.
-
-- Open it: **hold `BACK` → `OPTION` → "Vehicle data"**.
-- It **only reads** — it never writes, codes, or clears anything.
-- The x-ray picture is an **X3 (F25)** render; other F-series models still see an X3.
-- Values come from the car's own control units. Confirmed on the **20d diesel**. On other engines or petrol some values — the **DPF** ones especially — may be blank, because the identifiers differ between engines. Oil, coolant, gearbox, fuel and tyres generally read across the F-series.
+- **Tested on one car:** an X3 F25 20d (engine computer `0F1F90`). On any other engine computer the DPF page, boost, rail pressure, voltage, current and engine speed show `--`, because the identifiers are different.
+- Oil, coolant, fuel, outside temperature and consumption come from iDrive itself and should work on other F-series cars.
+- The labels on the overview are in Romanian: *ulei* = oil, *apă* = coolant, *cutie* = gearbox, *rezervor* = tank, *funingine* = soot, *față / spate* = front / rear.
+- **Reading changes nothing stored in the car.** Clearing faults is **locked in this release**: the menu entry is there, but it does nothing.
+- These values are for information. They do not replace a proper diagnosis.
 
 ## Does it work in my car?
 
@@ -65,13 +73,13 @@ A custom **"Vehicle data"** screen added to iDrive, showing values read live fro
 
 ## Download & install
 
-1. **Download** [**NBT-AndroidAuto-Installer.zip**](https://github.com/DennexA/NBT-Carplay-AndroidAuto/releases/latest/download/NBT-AndroidAuto-Installer.zip) from the [**Releases**](https://github.com/DennexA/NBT-Carplay-AndroidAuto/releases/latest) page, then **unzip it** — inside is a single `.exe`, no Python or setup needed. *(It's zipped because browsers block bare `.exe` downloads.)*
-2. Run it. **Windows will warn that it's unsigned** (SmartScreen): click **More info → Run anyway**. That's normal for any unsigned app.
+1. **Download** [**NBT-AndroidAuto-Installer.zip**](https://github.com/DennexA/NBT-Carplay-AndroidAuto/releases/latest/download/NBT-AndroidAuto-Installer.zip) from the [**Releases**](https://github.com/DennexA/NBT-Carplay-AndroidAuto/releases/latest) page, then **unzip it** — inside is a folder; run `NBT-AndroidAuto-Installer.exe` in it and keep the files together. No Python or setup needed. *(It's zipped because browsers block bare `.exe` downloads.)*
+2. Run it. **Windows will warn that it's unsigned** (SmartScreen): click **More info → Run anyway**. Some antivirus programs flag apps packed this way by mistake. The SHA-256 of the zip is on the release page; compare it, and if you are not sure, don't run it.
 3. **Unlock SSH once** on your own head unit (see below).
 4. Connect the laptop to the car with an **ENET cable**, ignition on (the NBT usually answers at `169.254.199.99`).
 5. Open the installer, set your **IP, port and password**, click **Test connection**, then **Install / Update**.
    - The install goes into the **free A/B slot**; your previous version stays as a fallback and comes back by itself if the new one fails.
-5. **Reboot the head unit**, then plug in the phone (or hold `BACK`).
+6. **Reboot the head unit**, wait 3 minutes, then plug in the phone (or hold `BACK`).
 
 The installer has tooltips on every field, a built-in **Read me**, and a **How to unlock SSH** guide.
 
@@ -91,6 +99,7 @@ Unlocking SSH changes the head unit's configuration and is done **at your own ri
 
 - **Slot fallback:** a freshly installed slot that doesn't run for 2 minutes is treated as broken; the head unit starts the previous slot automatically.
 - **Disable switch:** an empty file named `disable_aacp.txt` on a FAT32 USB stick, plugged in at restart, stops everything from this package from loading. Remove and restart to re-enable.
+- **Vehicle data** is switched off by itself if it crashes in its first 2 minutes.
 - **Uninstall:** in the installer, or `Settings → System → Uninstall` in the car, then reboot.
 
 ## Credits
@@ -101,9 +110,11 @@ This package stands entirely on the work of others. Huge thanks to:
 - **[nanaisu — NBT-AAD](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto)** (`Sq00ky/Supra-iDrive6-Android-Auto`) — the Android Auto protocol core.
 - **[JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto)** — releases and the head-unit Android Auto identity.
 - **[spoolstreet.com — IPL serial, telnet and SSH](https://spoolstreet.com/threads/ipl-serial-telnet-and-ssh.9172/)** — the free serial SSH-unlock method.
+- **[Sq00ky/Supra-iDrive6-Android-Auto #176 and #486](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto/pull/486)** (st1ng, deathwalker80) — found on a MINI how such a cluster takes its drawing.
+- **[josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor)** and **[Metsavend/nbt-drivestats](https://github.com/Metsavend/nbt-drivestats)** — the engine computer's identifiers and scales.
 - **[Mbed TLS](https://github.com/Mbed-TLS/mbedtls)**, **[FFmpeg](https://ffmpeg.org/)**, **[Dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html)**, **[OpenSSH](https://www.openssh.com/)**, **lwIP, Monocypher, libopus, FAAD2** — libraries the project builds on.
 
-The custom **Vehicle data** page is my own addition, released under the same terms.
+The **Vehicle data** app and the cluster fix are my own additions, released under the same terms.
 
 ## License
 
@@ -111,7 +122,7 @@ Licensed under the **[PolyForm Noncommercial 1.0.0](LICENSE)** and **[GPL-3.0](L
 
 The BMW HMI libraries the plugin links against are BMW's property and are **not** redistributed — each build uses the two libraries already present on your own head unit.
 
-Full source (including the Vehicle data page) is built from **[valinet/nbt-aacp](https://github.com/valinet/nbt-aacp)** plus the additions described above.
+The full source of this release, with my additions, is **NBT-source.zip** on the [Releases](https://github.com/DennexA/NBT-Carplay-AndroidAuto/releases/latest) page. It is based on **[valinet/nbt-aacp](https://github.com/valinet/nbt-aacp)**.
 
 ---
 

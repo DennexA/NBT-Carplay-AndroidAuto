@@ -333,6 +333,12 @@ parts covered by the terms of their own licenses, the licensors of this program 
 convey the resulting work. Corresponding Source for a non-source form of such a combination shall not include the
 source code for the parts of those libraries.
 
+## Vehicle data: engine computer values
+
+The identifiers and scales in `src/android_auto/knob/vdata_proto.hpp` were found in
+[josemalm32/cic-live-monitor](https://github.com/josemalm32/cic-live-monitor) and
+[Metsavend/nbt-drivestats](https://github.com/Metsavend/nbt-drivestats); no code of theirs is used.
+
 ## Trademarks
 
 BMW and iDrive are trademarks of BMW AG. Android and Android Auto are trademarks of Google LLC. This project is not
